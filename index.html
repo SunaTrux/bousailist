@@ -135,7 +135,11 @@ try{var __t=localStorage.getItem("bousai-theme-pref");if(__t==="light"||__t==="d
   .menu-item{ display:flex; align-items:center; gap:10px; width:100%; min-height:52px; padding:0 16px; border-radius:12px; font-size:16px; font-weight:700; color:var(--ink); }
   .menu-item:hover{ background:var(--card); }
   .menu-item svg{ width:20px; height:20px; flex:none; fill:none; stroke:currentColor; stroke-width:2; stroke-linecap:round; stroke-linejoin:round; color:var(--ink-soft); }
-  .header.screen-head{ position:sticky; top:0; z-index:30; background:var(--paper); }
+  /* ホーム画面のアプリでは、時計のある上の余白(セーフエリア)ぶんも同じ背景で埋め、スクロールした中身が透けてボケないようにする */
+  .header.screen-head{ position:sticky; top:0; z-index:30; background:var(--paper); padding-top:calc(env(safe-area-inset-top, 0px) + 10px); }
+  .screen-title{ flex:1; min-width:0; }
+  .screen-title h1{ margin:0; }
+  .screen-app{ margin:0 0 1px; font-size:11px; font-weight:700; letter-spacing:.04em; color:var(--ink-soft); }
   .screen-head .header-top{ gap:8px; }
   .screen-x{ flex-shrink:0; width:44px; height:44px; display:flex; align-items:center; justify-content:center; border:1px solid var(--line); background:var(--card); border-radius:50%; color:var(--ink); }
   .screen-x svg{ width:20px; height:20px; }
@@ -632,11 +636,12 @@ try{var __t=localStorage.getItem("bousai-theme-pref");if(__t==="light"||__t==="d
 
 /* ================= Version =================
    Bump on every release. Keep service-worker.js CACHE_NAME in step. */
-var APP_VERSION = "1.67.3";
+var APP_VERSION = "1.67.4";
 var APP_VERSION_DATE = "2026-12-26";
 var SEEN_KEY = "bousai-last-seen-version";
 /* 更新のお知らせ用。新しい版を上に足す(1版あたり2〜3行) */
 var RELEASE_NOTES = [
+  { v:"1.67.4", lines:["設定とヘルプの見出しの上に、小さくアプリ名を入れました。ホーム画面のアプリで、時計の下の余白まで見出しの背景で埋めて、スクロールしても文字が透けてぼやけないようにしました。"] },
   { v:"1.67.3", lines:["ヘルプの見出しを「作者へフィードバック」「作者の他のアプリ」に変えました。"] },
   { v:"1.67.2", lines:["「参考にしたもの」を、設定からヘルプの中に移しました(ヘルプの下のほうにあります)。"] },
   { v:"1.67.1", lines:["「作者へお手紙を送る✉️」を、設定からヘルプの中に移しました。その下に、ほかのアプリとして「新生活グッズリスト」の紹介を入れました。"] },
@@ -2896,10 +2901,10 @@ function buildSettingsHtml(){
 
   var refsBody = '<ul class="refs"><li><a href="https://www.bousai.metro.tokyo.lg.jp/" target="_blank" rel="noopener noreferrer">東京都防災ホームページ</a></li><li><a href="https://www.fdma.go.jp/publication/database/activity001.html" target="_blank" rel="noopener noreferrer">総務省消防庁「地震などの災害に備えて - 防災グッズの紹介」</a></li><li><a href="https://www.bousai.metro.tokyo.lg.jp/content/kitakukonnansya-handbook/original.pdf" target="_blank" rel="noopener noreferrer">東京都「帰宅困難者対策ハンドブック」(PDF)</a></li><li><a href="https://www.bousai.go.jp/kohou/kouhoubousai/h24/68/special_01.html" target="_blank" rel="noopener noreferrer">内閣府「特集 オフィスの防災」(広報誌「ぼうさい」)</a></li></ul>';
   var headHtml = (saveFailed ? '<div class="banner" role="alert">この端末に保存できませんでした。CSV/JSONでバックアップしてください。</div>' : '')
-    + '<div class="header screen-head"><div class="header-top"><h1>設定</h1><button type="button" class="screen-x" data-act="close-settings" aria-label="設定を閉じる">' + ICON_X + '</button></div></div>' + noticesHtml();
+    + '<div class="header screen-head"><div class="header-top"><div class="screen-title"><div class="screen-app">わが家の防災リスト</div><h1>設定</h1></div><button type="button" class="screen-x" data-act="close-settings" aria-label="設定を閉じる">' + ICON_X + '</button></div></div>' + noticesHtml();
   if(settingsView === "help"){
     return (saveFailed ? '<div class="banner" role="alert">この端末に保存できませんでした。CSV/JSONでバックアップしてください。</div>' : '')
-      + '<div class="header screen-head"><div class="header-top"><h1>ヘルプ</h1><button type="button" class="screen-x" data-act="close-settings" aria-label="ヘルプを閉じる">' + ICON_X + '</button></div></div>' + noticesHtml()
+      + '<div class="header screen-head"><div class="header-top"><div class="screen-title"><div class="screen-app">わが家の防災リスト</div><h1>ヘルプ</h1></div><button type="button" class="screen-x" data-act="close-settings" aria-label="ヘルプを閉じる">' + ICON_X + '</button></div></div>' + noticesHtml()
       + '<div class="help-screen">' + helpHtml()
       + '<h3 class="acc-sub">参考にしたもの</h3>' + refsBody
       + '<h3 class="acc-sub">作者へフィードバック</h3>' + fbBody
