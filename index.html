@@ -11,7 +11,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="防災グッズ">
-<meta property="og:title" content="防災グッズ">
+<meta property="og:title" content="わが家の防災グッズ">
 <meta property="og:description" content="持ち歩き・持ち出し・備蓄の防災用品と保管場所を管理するチェックリスト">
 <meta property="og:type" content="website">
 <meta property="og:image" content="https://sunatrux.github.io/bousailist/icons/og-share.png">
@@ -21,7 +21,7 @@
 <link rel="manifest" href="manifest.json">
 <link rel="icon" type="image/png" href="icons/shield-192.png">
 <link rel="apple-touch-icon" href="icons/shield-180.png">
-<title>防災グッズ</title>
+<title>わが家の防災グッズ</title>
 <script>
 /* Apply a manually chosen theme before first paint (avoids a light/dark flash). */
 try{var __t=localStorage.getItem("bousai-theme-pref");if(__t==="light"||__t==="dark"){document.documentElement.setAttribute("data-theme",__t);}}catch(e){}
@@ -636,11 +636,12 @@ try{var __t=localStorage.getItem("bousai-theme-pref");if(__t==="light"||__t==="d
 
 /* ================= Version =================
    Bump on every release. Keep service-worker.js CACHE_NAME in step. */
-var APP_VERSION = "1.68.0";
+var APP_VERSION = "1.68.1";
 var APP_VERSION_DATE = "2026-12-26";
 var SEEN_KEY = "bousai-last-seen-version";
 /* 更新のお知らせ用。新しい版を上に足す(1版あたり2〜3行) */
 var RELEASE_NOTES = [
+  { v:"1.68.1", lines:["アプリの正式な名前を「わが家の防災グッズ」にしました。ホーム画面のアイコンなど、短く表示される場所では「防災グッズ」と表示します。"] },
   { v:"1.68.0", lines:["アプリの名前を「防災グッズ」に変えました(姉妹アプリの「新生活グッズリスト」とそろえました)。ホーム画面のアイコンの名前は、いったん削除して、もう一度「ホーム画面に追加」すると新しくなります。"] },
   { v:"1.67.4", lines:["設定とヘルプの見出しの上に、小さくアプリ名を入れました。ホーム画面のアプリで、時計の下の余白まで見出しの背景で埋めて、スクロールしても文字が透けてぼやけないようにしました。"] },
   { v:"1.67.3", lines:["ヘルプの見出しを「作者へフィードバック」「作者の他のアプリ」に変えました。"] },
@@ -946,7 +947,7 @@ function packToCode(p){ return b64uEncode(JSON.stringify({ v:1, t:p.title, g:p.g
 function packLink(p){ return APP_URL + "#pack=" + packToCode(p); }
 function packShareText(p){
   return "「" + p.title + "」(防災用品 " + p.items.length + "件・" + GROUP_META[p.g].label + "用)を送ります。\n"
-    + "下のリンクを開くと、「防災グッズ」に取り込めます。\n" + packLink(p) + "\n\n"
+    + "下のリンクを開くと、「わが家の防災グッズ」に取り込めます。\n" + packLink(p) + "\n\n"
     + "※ホーム画面に追加したアプリで使っている人は、このメッセージ全体をコピーして、アプリの「設定」→「拡張パック」→「もらったパックを取り込む」に貼り付けてください。";
 }
 function findPackCode(text){ var m = String(text == null ? "" : text).match(/[#&?]pack=([A-Za-z0-9_-]{8,})/); return m ? m[1] : null; }
@@ -1229,7 +1230,7 @@ function backupFileName(){
 }
 /* バックアップ(JSON)の中身。保存データに、どのアプリの・どの版の・いつどこで書き出したかを添える(復元時の確認に使う) */
 function buildBackupJson(){
-  var o = { _backup:{ app:"bousai-list", appName:"防災グッズ", appVersion:APP_VERSION, contentVersion:CONTENT_VERSION, exportedAt:new Date().toISOString(), origin:deviceTag() } };
+  var o = { _backup:{ app:"bousai-list", appName:"わが家の防災グッズ", appVersion:APP_VERSION, contentVersion:CONTENT_VERSION, exportedAt:new Date().toISOString(), origin:deviceTag() } };
   Object.keys(state).forEach(function(k){ o[k] = state[k]; });
   return JSON.stringify(o, null, 2);
 }
@@ -1980,7 +1981,7 @@ function planJsonImport(text, cur){
   try{ parsed = safeJsonParse(text); }catch(e){ plan.fatal.push("JSONの形式が正しくありません(途中で切れている可能性があります)。"); return plan; }
   var meta = (isPlainObject(parsed) && isPlainObject(parsed._backup)) ? parsed._backup : null;
   if(meta){
-    if(typeof meta.app === "string" && meta.app !== "bousai-list"){ plan.fatal.push("別のアプリのバックアップのようです。このアプリ(防災グッズ)のバックアップを選んでください。"); return plan; }
+    if(typeof meta.app === "string" && meta.app !== "bousai-list"){ plan.fatal.push("別のアプリのバックアップのようです。このアプリ(わが家の防災グッズ)のバックアップを選んでください。"); return plan; }
     var mv = (typeof meta.appVersion === "string" && /^\d{1,3}\.\d{1,3}\.\d{1,3}$/.test(meta.appVersion)) ? meta.appVersion : "";
     var mc = (typeof meta.contentVersion === "number" && isFinite(meta.contentVersion)) ? meta.contentVersion : 0;
     if((mv && cmpVer(mv, APP_VERSION) > 0) || mc > CONTENT_VERSION){ plan.fatal.push("新しいバージョンのアプリで作られたバックアップです。設定の「アプリの更新」で最新にしてから、もう一度復元してください。"); return plan; }
@@ -2005,8 +2006,8 @@ function planJsonImport(text, cur){
 var viewMode = "item";
 var APP_URL = "https://sunatrux.github.io/bousailist/?v=2";   // ?v= はLINE等のリンクカードの古いキャッシュを避ける目印
 /* ご意見・感想フォーム(Tally「感想、応援、FB」)。バンドマン持ち物リスト・プレイヤーズセットリストと共通で、?app= でフォームの「対象アプリ名」が自動で選ばれる */
-var FEEDBACK_URL = "https://tally.so/r/9qL0A4", FEEDBACK_APP_NAME = "防災グッズ";
-var REC_TITLE = "防災グッズ";
+var FEEDBACK_URL = "https://tally.so/r/9qL0A4", FEEDBACK_APP_NAME = "わが家の防災グッズ";
+var REC_TITLE = "わが家の防災グッズ";
 var REC_TEXT = "持ち歩き・持ち出し・備蓄の防災用品を管理して、「あれどこだっけ？」をなくせる防災チェックリストです。ホーム画面に追加すると、アプリのように使えます。入力したデータはこの端末の中だけに保存され、サーバーには送られません。";
 /* ホーム画面に追加(スマホのブラウザで開いたときのお知らせと、設定のボタン) */
 var A2HS_KEY = "bousai-a2hs-hide";   // お知らせを閉じた時刻(ミリ秒)。30日は出さない
@@ -2498,7 +2499,7 @@ function renderMain(){
   var g = state.activeTab, meta = GROUP_META[g], grp = state.groups[g];
   var html = ''
     + (saveFailed ? '<div class="banner" role="alert">この端末に保存できませんでした(プライベートブラウズや保存容量の制限など)。設定からCSV/JSONでバックアップしてください。</div>' : '')
-    + '<div class="header"><div class="header-top"><h1>' + ICON_SHIELD + '<span class="app-title">防災グッズ</span></h1>'
+    + '<div class="header"><div class="header-top"><h1>' + ICON_SHIELD + '<span class="app-title">わが家の防災グッズ</span></h1>'
     + '<button type="button" class="menu-btn" data-act="toggle-menu" aria-label="メニュー" aria-haspopup="menu" aria-expanded="' + menuOpen + '"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 9h14M5 15h9" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" fill="none"/></svg></button>'
     + (menuOpen ? '<div class="menu-bg" data-act="close-menu"></div><div class="menu-pop" role="menu">'
         + '<button type="button" class="menu-item" role="menuitem" data-act="open-settings"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="3"/><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M18.4 5.6l-2.1 2.1M7.7 16.3l-2.1 2.1"/></svg>設定</button>'
@@ -2900,12 +2901,12 @@ function buildSettingsHtml(){
   var dangerBody = msgHtml(dangerMsg, "danger-msg") + restore + (prevSnap ? '<h3 class="acc-sub">初期化</h3>' : '') + '<p class="note">持ち歩き・持ち出し・備蓄すべての防災用品・保管場所・説明文・チェック状態が削除され、初期のサンプルデータに戻ります。</p>' + reset;
   var dangerSummary = prevSnap ? prevBefore() + "前に戻す・初期化" : "初期化";
 
-  var refsBody = '<ul class="refs"><li><a href="https://www.bousai.metro.tokyo.lg.jp/" target="_blank" rel="noopener noreferrer">東京都防災ホームページ</a></li><li><a href="https://www.fdma.go.jp/publication/database/activity001.html" target="_blank" rel="noopener noreferrer">総務省消防庁「地震などの災害に備えて - 防災グッズの紹介」</a></li><li><a href="https://www.bousai.metro.tokyo.lg.jp/content/kitakukonnansya-handbook/original.pdf" target="_blank" rel="noopener noreferrer">東京都「帰宅困難者対策ハンドブック」(PDF)</a></li><li><a href="https://www.bousai.go.jp/kohou/kouhoubousai/h24/68/special_01.html" target="_blank" rel="noopener noreferrer">内閣府「特集 オフィスの防災」(広報誌「ぼうさい」)</a></li></ul>';
+  var refsBody = '<ul class="refs"><li><a href="https://www.bousai.metro.tokyo.lg.jp/" target="_blank" rel="noopener noreferrer">東京都防災ホームページ</a></li><li><a href="https://www.fdma.go.jp/publication/database/activity001.html" target="_blank" rel="noopener noreferrer">総務省消防庁「地震などの災害に備えて - わが家の防災グッズの紹介」</a></li><li><a href="https://www.bousai.metro.tokyo.lg.jp/content/kitakukonnansya-handbook/original.pdf" target="_blank" rel="noopener noreferrer">東京都「帰宅困難者対策ハンドブック」(PDF)</a></li><li><a href="https://www.bousai.go.jp/kohou/kouhoubousai/h24/68/special_01.html" target="_blank" rel="noopener noreferrer">内閣府「特集 オフィスの防災」(広報誌「ぼうさい」)</a></li></ul>';
   var headHtml = (saveFailed ? '<div class="banner" role="alert">この端末に保存できませんでした。CSV/JSONでバックアップしてください。</div>' : '')
-    + '<div class="header screen-head"><div class="header-top"><div class="screen-title"><div class="screen-app">防災グッズ</div><h1>設定</h1></div><button type="button" class="screen-x" data-act="close-settings" aria-label="設定を閉じる">' + ICON_X + '</button></div></div>' + noticesHtml();
+    + '<div class="header screen-head"><div class="header-top"><div class="screen-title"><div class="screen-app">わが家の防災グッズ</div><h1>設定</h1></div><button type="button" class="screen-x" data-act="close-settings" aria-label="設定を閉じる">' + ICON_X + '</button></div></div>' + noticesHtml();
   if(settingsView === "help"){
     return (saveFailed ? '<div class="banner" role="alert">この端末に保存できませんでした。CSV/JSONでバックアップしてください。</div>' : '')
-      + '<div class="header screen-head"><div class="header-top"><div class="screen-title"><div class="screen-app">防災グッズ</div><h1>ヘルプ</h1></div><button type="button" class="screen-x" data-act="close-settings" aria-label="ヘルプを閉じる">' + ICON_X + '</button></div></div>' + noticesHtml()
+      + '<div class="header screen-head"><div class="header-top"><div class="screen-title"><div class="screen-app">わが家の防災グッズ</div><h1>ヘルプ</h1></div><button type="button" class="screen-x" data-act="close-settings" aria-label="ヘルプを閉じる">' + ICON_X + '</button></div></div>' + noticesHtml()
       + '<div class="help-screen">' + helpHtml()
       + '<h3 class="acc-sub">参考にしたもの</h3>' + refsBody
       + '<h3 class="acc-sub">作者へフィードバック</h3>' + fbBody
@@ -2971,7 +2972,7 @@ function clearTransient(){ addMsg = null; renameLoc = null; locMsg = ""; pickFor
 function buildMarkdownText(){
   function one(v){ return String(v).replace(/[\r\n]+/g, " ").trim(); }
   var d = new Date();
-  var out = ["# 防災グッズ", "", d.getFullYear() + "/" + pad2(d.getMonth() + 1) + "/" + pad2(d.getDate()) + " 時点", ""];
+  var out = ["# わが家の防災グッズ", "", d.getFullYear() + "/" + pad2(d.getMonth() + 1) + "/" + pad2(d.getDate()) + " 時点", ""];
   GROUP_ORDER.forEach(function(g){
     var grp = state.groups[g], items = grp.items.filter(function(it){ return !it.hidden; });
     var done = items.filter(function(it){ return it.checked; }).length;
