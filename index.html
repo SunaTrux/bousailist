@@ -632,11 +632,12 @@ try{var __t=localStorage.getItem("bousai-theme-pref");if(__t==="light"||__t==="d
 
 /* ================= Version =================
    Bump on every release. Keep service-worker.js CACHE_NAME in step. */
-var APP_VERSION = "1.67.2";
+var APP_VERSION = "1.67.3";
 var APP_VERSION_DATE = "2026-12-26";
 var SEEN_KEY = "bousai-last-seen-version";
 /* 更新のお知らせ用。新しい版を上に足す(1版あたり2〜3行) */
 var RELEASE_NOTES = [
+  { v:"1.67.3", lines:["ヘルプの見出しを「作者へフィードバック」「作者の他のアプリ」に変えました。"] },
   { v:"1.67.2", lines:["「参考にしたもの」を、設定からヘルプの中に移しました(ヘルプの下のほうにあります)。"] },
   { v:"1.67.1", lines:["「作者へお手紙を送る✉️」を、設定からヘルプの中に移しました。その下に、ほかのアプリとして「新生活グッズリスト」の紹介を入れました。"] },
   { v:"1.67.0", lines:["右上のボタンを、メニューのアイコンに変えました。押すと「設定」と「ヘルプ」を選べます。","設定とヘルプは、それぞれ独立した画面になり、上の ✕ で閉じられます(Escキーでも閉じます)。"] },
@@ -2901,9 +2902,9 @@ function buildSettingsHtml(){
       + '<div class="header screen-head"><div class="header-top"><h1>ヘルプ</h1><button type="button" class="screen-x" data-act="close-settings" aria-label="ヘルプを閉じる">' + ICON_X + '</button></div></div>' + noticesHtml()
       + '<div class="help-screen">' + helpHtml()
       + '<h3 class="acc-sub">参考にしたもの</h3>' + refsBody
-      + '<h3 class="acc-sub">作者へお手紙を送る✉️</h3>' + fbBody
-      + '<h3 class="acc-sub">ほかのアプリ</h3>'
-      + '<p class="note">同じ作者のアプリです。</p>'
+      + '<h3 class="acc-sub">作者へフィードバック</h3>' + fbBody
+      + '<h3 class="acc-sub">作者の他のアプリ</h3>'
+      + '<p class="note">同じ作者が作ったアプリです。</p>'
       + '<a class="other-app" href="' + esc(OTHER_APP_URL) + '" target="_blank" rel="noopener noreferrer"><b>🌱 新生活グッズリスト</b><span>新生活に「本当にあって良かったもの」だけを集めるアプリ。人数や年代などから、おすすめのグッズを見られます。自分のマイリストにためて、友だちとも共有できます。</span></a>'
       + '</div>'
       + '<div class="back-bottom"><button type="button" class="back-btn" data-act="close-settings">✕ 閉じる</button></div>';
